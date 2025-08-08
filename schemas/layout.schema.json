@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cursor-eyes.local/schemas/layout.schema.json",
+  "title": "Layout Geometry Snapshot",
+  "type": "object",
+  "required": ["schemaVersion", "viewport", "layoutBoxes"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "viewport": {
+      "type": "object",
+      "required": ["width", "height", "devicePixelRatio"],
+      "properties": {
+        "width": { "type": "number", "minimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "devicePixelRatio": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "layoutBoxes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["x", "y", "width", "height", "clientRect", "zIndex", "isVisible", "isInViewport", "isClippedByOverflow", "opacity", "hasTransform"],
+        "properties": {
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "width": { "type": "number" },
+          "height": { "type": "number" },
+          "clientRect": {
+            "type": "object",
+            "required": ["top", "left", "right", "bottom"],
+            "properties": {
+              "top": { "type": "number" },
+              "left": { "type": "number" },
+              "right": { "type": "number" },
+              "bottom": { "type": "number" }
+            },
+            "additionalProperties": false
+          },
+          "zIndex": { "type": "number" },
+          "isVisible": { "type": "boolean" },
+          "isInViewport": { "type": "boolean" },
+          "isClippedByOverflow": { "type": "boolean" },
+          "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+          "hasTransform": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

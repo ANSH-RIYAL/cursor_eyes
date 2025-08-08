@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cursor-eyes.local/schemas/meta.schema.json",
+  "title": "Snapshot Metadata",
+  "type": "object",
+  "required": ["schemaVersion", "url", "timestamp", "viewport", "timings", "counts", "sizes", "success", "error"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "url": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "viewport": {
+      "type": "object",
+      "required": ["width", "height", "devicePixelRatio"],
+      "properties": {
+        "width": { "type": "number", "minimum": 0 },
+        "height": { "type": "number", "minimum": 0 },
+        "devicePixelRatio": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "timings": {
+      "type": "object",
+      "required": ["totalMs"],
+      "properties": {
+        "totalMs": { "type": "number", "minimum": 0 },
+        "waitIdleMs": { "type": "number", "minimum": 0 },
+        "serializeMs": { "type": "number", "minimum": 0 },
+        "screenshotMs": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "nodes": { "type": "integer", "minimum": 0 },
+        "visibleNodes": { "type": "integer", "minimum": 0 },
+        "iframes": { "type": "integer", "minimum": 0 },
+        "shadowHosts": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "sizes": {
+      "type": "object",
+      "properties": {
+        "domBytes": { "type": "integer", "minimum": 0 },
+        "stylesBytes": { "type": "integer", "minimum": 0 },
+        "layoutBytes": { "type": "integer", "minimum": 0 },
+        "screenshotBytes": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "success": { "type": "boolean" },
+    "error": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "properties": {
+            "errorCode": { "type": "string" },
+            "errorMessage": { "type": "string" }
+          },
+          "additionalProperties": true
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

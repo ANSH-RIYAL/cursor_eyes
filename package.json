@@ -1,0 +1,16 @@
+{
+  "name": "cursor_eyes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Localhost rendered-state snapshotter for Cursor (v1)",
+  "main": "capture/index.js",
+  "scripts": {
+    "capture": "node capture/index.js --url http://127.0.0.1:8008/ --outDir output/latest"
+  },
+  "dependencies": {
+    "puppeteer": "^22.10.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

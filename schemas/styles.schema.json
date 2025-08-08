@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cursor-eyes.local/schemas/styles.schema.json",
+  "title": "Computed Styles Snapshot",
+  "type": "object",
+  "required": ["schemaVersion", "computedStyles"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "computedStyles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "description": "Map of CSS properties (kebab-case) to string values as returned by getComputedStyle.",
+        "additionalProperties": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cursor-eyes.local/schemas/dom.schema.json",
+  "title": "Rendered DOM Snapshot",
+  "type": "object",
+  "required": ["schemaVersion", "rootUid", "nodes"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "rootUid": { "type": "string" },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["uid", "index", "tag", "attributes", "textContent", "domPath", "selector", "isShadowHost", "isIframe", "isSvg"],
+        "properties": {
+          "uid": { "type": "string" },
+          "parentUid": { "type": ["string", "null"] },
+          "index": { "type": "integer", "minimum": 0 },
+          "tag": { "type": "string" },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "textContent": { "type": "string" },
+          "domPath": { "type": "string" },
+          "selector": { "type": "string" },
+          "isShadowHost": { "type": "boolean" },
+          "isIframe": { "type": "boolean" },
+          "iframe": {
+            "type": "object",
+            "properties": {
+              "src": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
+          "isSvg": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
